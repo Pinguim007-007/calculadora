@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora Simples</title>
+  <link rel="stylesheet" href="./CSS/estilos.css">
+</head>
+<body>
+
+  <div class="box">
+    <h2>Calculadora</h2>
+
+    <input id="n1" type="number" placeholder="Primeiro número" />
+    <input id="n2" type="number" placeholder="Segundo número" />
+
+    <div class="operacoes">
+      <button class="op" type="button" onclick="setOperacao('+')">+</button>
+      <button class="op" type="button" onclick="setOperacao('-')">−</button>
+      <button class="op" type="button" onclick="setOperacao('*')">×</button>
+      <button class="op" type="button" onclick="setOperacao('/')">÷</button>
+    </div>
+
+    <div class="button-area">
+      <button id="btnCalcular" onclick="calcular()">Calcular</button>
+      <button id="btnReset" onclick="resetar()">Reset</button>
+    </div>
+
+    <div id="resultado"></div>
+  </div>
+
+  <script>
+    let operacao = null;
+
+    function setOperacao(op) {
+      operacao = op;
+      document.querySelectorAll('.op').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+
+    function calcular() {
+      const n1 = parseFloat(document.getElementById('n1').value);
+      const n2 = parseFloat(document.getElementById('n2').value);
+      const res = document.getElementById('resultado');
+
+      if (isNaN(n1) || isNaN(n2)) {
+        res.textContent = "Preencha os dois números!";
+        return;
+      }
+
+      if (!operacao) {
+        res.textContent = "Selecione uma operação!";
+        return;
+      }
+
+      let resultado;
+      switch (operacao) {
+        case '+': resultado = n1 + n2; break;
+        case '-': resultado = n1 - n2; break;
+        case '*': resultado = n1 * n2; break;
+        case '/': resultado = n2 === 0 ? "Erro: divisão por zero" : n1 / n2; break;
+      }
+
+      res.textContent = `Resultado: ${resultado}`;
+    }
+
+    function resetar() {
+      document.getElementById('n1').value = "";
+      document.getElementById('n2').value = "";
+      document.getElementById('resultado').textContent = "";
+      operacao = null;
+
+      document.querySelectorAll('.op').forEach(btn => btn.classList.remove('active'));
+    }
+  </script>
+
+</body>
+</html>

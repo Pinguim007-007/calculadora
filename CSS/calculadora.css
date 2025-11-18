@@ -1,0 +1,145 @@
+*{
+    box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #6a11cb, #fc2525);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+.operacoes {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.op {
+  width: 22%;
+  padding: 12px;
+  background: #444;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.op:hover {
+  background: #333;
+}
+
+/* quando selecionado */
+.op.active {
+  background: #fc2525;
+}
+
+.box {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  width: 300px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  font-size: 16px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  transition: 0.25s;
+}
+
+input:focus, select:focus {
+  border-color: #fc4925;
+  box-shadow: 0 0 6px rgba(252, 80, 37, 0.4);
+  outline: none;
+}
+
+.button-area {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+button {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.25s;
+  color: white;
+}
+
+#btnCalcular {
+  background: #fc2525;
+}
+
+#btnCalcular:hover {
+  background: #e01f1f;
+}
+
+#btnReset {
+  background: #6a11cb;
+}
+
+#btnReset:hover {
+  background: #5a0fb3;
+}
+
+#resultado {
+  margin-top: 15px;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  padding: 10px;
+  border-radius: 8px;
+  background: #f3f3f3;
+  color: #333;
+}
+
+.verificacoes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 15px;
+  }
+  
+  .verificacoes button {
+    padding: 10px;
+    background: #222;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.25s;
+  }
+  
+  .verificacoes button:hover {
+    background: #000;
+  }
